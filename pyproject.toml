@@ -1,0 +1,24 @@
+[project]
+name = "vocal-prep-anvuew"
+version = "0.1.0"
+description = "Optional room-dereverb stage for vocal-prep: anvuew's BS-RoFormer dereverb_room (GPL-3.0 weights), run as a separate program"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "torch==2.13.0",
+    "numpy==2.4.6",
+    "soundfile==0.14.0",
+    "pyyaml==6.0.3",
+    "einops==0.8.2",
+    "rotary-embedding-torch==0.6.5",
+    "beartype==0.18.5",
+    "packaging",
+]
+
+[project.scripts]
+vocal-prep-anvuew = "vocal_prep_anvuew.worker:main"
+
+[build-system]
+requires = ["uv_build>=0.11.14,<0.12.0"]
+build-backend = "uv_build"
